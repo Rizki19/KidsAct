@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<meta name="description" content="PlayPrint Kids Activity Studio — buat worksheet anak siap print gratis dalam waktu kurang dari semenit. Coloring, puzzle, dan tracing untuk usia 3–12 tahun, tanpa login, hitam-putih hemat tinta."/>
+<link rel="icon" href="data:,"/>
+<title>PlayPrint — Kids Activity Studio | Worksheet Anak Gratis Siap Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@500;700&family=Playwrite+US+Trad:wght@300;400&display=swap" rel="stylesheet">
+<style id="pageRule">@page{size:A4;margin:12mm}</style>
+<style>
+:root{
+ --primary:#A43700;--primary-c:#CD4700;--secondary-c:#FEA619;--on-secondary:#684000;
+ --tertiary:#005AB7;--surface:#FFF8F6;--card:#fff;--fill:#FFF1EC;--hover:#FFE9E2;
+ --ink:#271813;--muted:#5A4138;--border:#E3BFB2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:Lato,system-ui,sans-serif;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,button,select{font-family:Nunito,system-ui,sans-serif}
+button,select{min-height:44px}
+:focus-visible{outline:3px solid var(--tertiary);outline-offset:2px;border-radius:8px}
+header.top{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:18px 20px 6px}
+.mascot{flex:0 0 auto;width:64px;height:64px}
+header.top h1{margin:0;font-size:28px;line-height:1.1;font-weight:900}
+header.top h1 .pp{color:var(--primary)}
+header.top p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.badge{margin-left:auto;font-family:"Spline Sans Mono",monospace;font-size:12px;background:var(--fill);
+ border:1px solid var(--border);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.footprints{max-width:1240px;margin:2px auto 0;padding:0 22px;color:#E8A98F;font-size:15px;letter-spacing:14px;user-select:none}
+main.studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;max-width:1240px;margin:0 auto;padding:14px 20px 40px;align-items:start}
+.rail{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:0 2px 10px rgba(90,40,10,.06)}
+.rail h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 0 9px}
+.rail h2:first-child{margin-top:0}
+.rail h2 .step{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+ background:var(--secondary-c);color:var(--on-secondary);font-size:12px;margin-right:7px;vertical-align:-4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{background:var(--fill);border:1.5px solid var(--border);border-radius:12px;padding:9px 6px;
+ font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.15}
+.seg button small{display:block;font-family:Lato,sans-serif;font-weight:700;font-size:11px;color:var(--muted);margin-top:2px}
+.seg button:hover{background:var(--hover)}
+.seg button[aria-checked="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.seg button[aria-checked="true"] small{color:#FFD9C7}
+.seg.age button[aria-checked="true"]{background:var(--secondary-c);border-color:#D98A00;color:var(--on-secondary)}
+.seg.age button[aria-checked="true"] small{color:#8A5A00}
+select{width:100%;background:var(--fill);border:1.5px solid var(--border);border-radius:12px;
+ padding:10px 12px;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer}
+label.fld{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.switchrow{display:flex;align-items:center;gap:12px;margin-top:16px;background:var(--fill);
+ border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.switchrow .txt{flex:1}.switchrow b{font-family:Nunito,sans-serif;font-size:15px}
+.switchrow p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.switch{position:relative;width:56px;height:44px;flex:0 0 auto;background:transparent;border:0;cursor:pointer;padding:0}
+.switch .track{position:absolute;left:2px;right:2px;top:10px;height:24px;border-radius:999px;background:#D8BBAE;transition:.15s}
+.switch .knob{position:absolute;top:13px;left:6px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch[aria-checked="true"] .track{background:var(--primary)}
+.switch[aria-checked="true"] .knob{left:32px}
+.switch:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:22px}
+.btn{border-radius:12px;border:1.5px solid var(--primary);font-weight:900;font-size:16px;cursor:pointer;padding:12px 10px}
+.btn.new{background:#fff;color:var(--primary)}
+.btn.new:hover{background:var(--hover)}
+.btn.print{background:var(--primary);color:#fff}
+.btn.print:hover{background:var(--primary-c)}
+.hint{font-size:12.5px;color:var(--muted);margin:12px 2px 0;line-height:1.45}
+.stage{min-width:0}
+.preview-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 2px 12px}
+.preview-meta h2{margin:0;font-size:20px;font-weight:800}
+.preview-meta .seed{font-family:"Spline Sans Mono",monospace;font-size:13px;background:var(--secondary-c);
+ color:var(--on-secondary);font-weight:700;border-radius:999px;padding:4px 11px}
+.preview-meta .sub{color:var(--muted);font-size:13px}
+.sheet{background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 10px 30px rgba(90,40,10,.14);
+ max-width:640px;margin:0 auto;padding:26px 30px 18px;color:#000}
+.sheet + .sheet{margin-top:26px}
+.sheet .namedate{display:flex;gap:26px;font-family:Nunito,sans-serif;font-weight:700;font-size:14px}
+.sheet .namedate span{border-bottom:1.5px solid #000;flex:1;padding-bottom:3px}
+.sheet .namedate span:last-child{flex:.55}
+.sheet h3{margin:16px 0 2px;text-align:center;font-size:25px;font-weight:900;line-height:1.15}
+.sheet .instr{margin:0 0 8px;text-align:center;font-size:14.5px;color:#222}
+.sheet svg{width:100%;height:auto;display:block}
+.sheet .foot{display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;
+ font-size:10.5px;color:#555;border-top:1px solid #ddd;padding-top:7px;margin-top:6px}
+svg .sil *{fill:#000!important;stroke:#000!important}
+.keytag{display:inline-block;background:#000;color:#fff;font-family:Nunito,sans-serif;font-weight:800;
+ font-size:12px;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+/* ---------- landing page ---------- */
+html{scroll-behavior:smooth}
+#studio,#fitur,#cara-pakai,#faq{scroll-margin-top:18px}
+.hero-wrap{background:
+ radial-gradient(circle at 1px 1px,rgba(164,55,0,.13) 1.6px,transparent 0) 0 0/26px 26px,
+ linear-gradient(180deg,#FFE9E2 0%,var(--surface) 88%)}
+.topbar{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:16px 20px 4px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-weight:900;font-size:21px;color:var(--ink);text-decoration:none}
+.brand svg{width:40px;height:40px;flex:0 0 auto}
+.brand span{color:var(--primary)}
+.brand .brand-sub{color:var(--ink)}
+.topbar nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.topbar nav a{color:var(--muted);font-weight:700;font-size:15px;text-decoration:none}
+.topbar nav a:hover{color:var(--primary)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+ background:var(--primary);color:#fff!important;font-family:Nunito,sans-serif;font-weight:900;
+ font-size:16px;border:1.5px solid var(--primary);border-radius:14px;padding:12px 22px;
+ text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgba(164,55,0,.25)}
+.cta:hover{background:var(--primary-c)}
+.cta.ghost{background:#fff;color:var(--primary)!important;box-shadow:none}
+.cta.ghost:hover{background:var(--hover)}
+.topbar .cta{min-height:44px;padding:9px 18px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;
+ max-width:1240px;margin:0 auto;padding:44px 20px 52px}
+.eyebrow{display:inline-block;background:#fff;border:1.5px solid var(--border);border-radius:999px;
+ padding:6px 14px;font-family:Nunito,sans-serif;font-weight:800;font-size:13.5px;color:var(--primary)}
+.hero h1{margin:16px 0 0;font-size:clamp(34px,5.2vw,56px);line-height:1.08;font-weight:900;letter-spacing:-.01em}
+.hero h1 .hl{color:var(--primary)}
+.hero h1 .hl2{color:#3E7C2B}
+.hero .lede{margin:16px 0 0;font-size:18px;line-height:1.55;color:var(--muted);max-width:34em}
+.hero .lede b{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;padding:0;
+ font-weight:700;font-size:14.5px;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust .tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+ background:#7FB069;color:#fff;font-size:12px;font-weight:900;flex:0 0 auto}
+.hero-visual{position:relative;max-width:460px;width:100%;margin:0 auto;padding:14px 6px 30px}
+.mock-sheet{background:#fff;border:1px solid var(--border);border-radius:6px;color:#000;
+ box-shadow:0 16px 38px rgba(90,40,10,.18);padding:20px 22px 14px}
+.mock-sheet.back{position:absolute;inset:0 34px 44px -6px;transform:rotate(-5deg);opacity:.85;padding:16px}
+.mock-sheet.front{position:relative;transform:rotate(2deg)}
+.mock-sheet .namedate{display:flex;gap:22px;font-family:Nunito,sans-serif;font-weight:700;font-size:12.5px}
+.mock-sheet .namedate span{border-bottom:1.5px solid #000;flex:1;padding-bottom:3px}
+.mock-sheet .namedate span:last-child{flex:.55}
+.mock-sheet h3{margin:12px 0 2px;text-align:center;font-size:21px;font-weight:900}
+.mock-sheet p{margin:0 0 4px;text-align:center;font-size:12.5px;color:#222}
+.mock-sheet svg{width:100%;height:auto;display:block}
+.chip{position:absolute;font-family:Nunito,sans-serif;font-weight:900;font-size:13.5px;
+ border-radius:999px;padding:8px 15px;box-shadow:0 8px 20px rgba(90,40,10,.2);white-space:nowrap}
+.chip.age{left:-4px;bottom:8px;background:var(--secondary-c);color:var(--on-secondary);transform:rotate(-3deg)}
+.chip.free{right:0;top:-2px;background:#3E7C2B;color:#fff;transform:rotate(3deg)}
+.section{max-width:1240px;margin:0 auto;padding:46px 20px 8px}
+.section h2{margin:0;font-size:clamp(26px,3.6vw,36px);font-weight:900;line-height:1.15}
+.section .sub{margin:10px 0 0;color:var(--muted);font-size:16.5px;line-height:1.55;max-width:44em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;
+ box-shadow:0 2px 10px rgba(90,40,10,.06)}
+.card .art{height:104px;display:grid;place-items:center;background:var(--fill);border-radius:16px;margin-bottom:18px}
+.card .art svg{height:88px;width:auto}
+.card h3{margin:0;font-size:21px;font-weight:900}
+.card h3 .id{color:var(--muted);font-size:15px;font-weight:800}
+.card p{margin:8px 0 0;color:var(--muted);line-height:1.55;font-size:15px}
+.card ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.5}
+.card ul li{padding-left:22px;position:relative;margin-top:5px}
+.card ul li::before{content:"✓";position:absolute;left:0;color:#3E7C2B;font-weight:900}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.perk{display:flex;gap:14px;align-items:flex-start;background:var(--fill);
+ border:1px solid var(--border);border-radius:18px;padding:18px}
+.perk .ic{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:#fff;
+ border:1.5px solid var(--border);display:grid;place-items:center}
+.perk .ic svg{width:26px;height:26px}
+.perk b{font-family:Nunito,sans-serif;font-size:16px}
+.perk p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.ages{margin-top:46px;background:var(--primary);border-radius:28px;padding:34px;color:#fff}
+.ages h2{color:#fff}
+.ages .sub{color:#FFD9C7}
+.age-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.age-card{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);
+ border-radius:20px;padding:22px}
+.age-card .range{font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:13px;
+ background:var(--secondary-c);color:var(--on-secondary);border-radius:999px;padding:4px 12px;display:inline-block}
+.age-card h3{margin:13px 0 0;font-size:21px;font-weight:900}
+.age-card p{margin:7px 0 0;color:#FFE9E2;line-height:1.55;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 0;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px}
+.steps .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;
+ background:var(--secondary-c);color:var(--on-secondary);font-family:Nunito,sans-serif;
+ font-weight:900;font-size:19px}
+.steps h3{margin:14px 0 0;font-size:19px;font-weight:900}
+.steps p{margin:7px 0 0;color:var(--muted);line-height:1.55;font-size:15px}
+.faq{margin-top:24px;display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4px 20px}
+.faq summary{cursor:pointer;font-family:Nunito,sans-serif;font-weight:800;font-size:16.5px;
+ padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--primary);flex:0 0 auto}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px}
+.studio-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ max-width:1240px;margin:0 auto;padding:52px 20px 0}
+.studio-head h2{margin:0;font-size:clamp(26px,3.6vw,36px);font-weight:900}
+.studio-head p{margin:6px 0 0;color:var(--muted);font-size:16px}
+.studio-head .badge{margin-left:auto}
+footer.site{border-top:1px solid var(--border);margin-top:8px;padding:28px 20px 40px;
+ text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6}
+footer.site .fbrand{font-family:Nunito,sans-serif;font-weight:900;font-size:17px;color:var(--ink)}
+footer.site .fbrand span{color:var(--primary)}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:30px 16px 44px;gap:30px}
+ .topbar{padding:14px 16px 2px}
+ .topbar nav a:not(.cta){display:none}
+ .brand .brand-sub{display:none}
+ .topbar .cta{white-space:nowrap;padding:9px 14px}
+ .section{padding:38px 16px 6px}
+ .cards,.perks,.age-grid,.steps{grid-template-columns:1fr}
+ .ages{padding:26px 20px;border-radius:22px}
+ .studio-head{padding:42px 16px 0}
+ .studio-head .badge{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .mock-sheet.back,.mock-sheet.front,.chip.age,.chip.free{transform:none}
+}
+@media(max-width:1023px){
+ main.studio{grid-template-columns:1fr;padding:10px 14px 36px}
+ header.top{padding:14px 14px 2px}header.top h1{font-size:23px}.mascot{width:52px;height:52px}
+ .badge{display:none}.sheet{padding:20px 16px 14px}
+}
+@media print{
+ body{background:#fff;padding:0}
+ .no-print{display:none!important}
+ main.studio{display:block;max-width:none;padding:0}
+ .stage{padding:0}.sheet{box-shadow:none;border:0;border-radius:0;max-width:none;width:100%;padding:0;margin:0}
+ .sheet svg{width:100%;height:auto;max-height:228mm}
+ .sheet.answer{break-before:page;margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="hero-wrap no-print">
+ <div class="topbar">
+  <a class="brand" href="#studio" aria-label="PlayPrint Kids Activity Studio — langsung ke studio">
+   <svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M18 78 Q10 60 26 52 L30 34 Q33 20 50 18 Q68 16 74 30 L86 38 Q92 43 86 48 L72 52 Q76 66 70 78 Z" fill="#7FB069"/>
+    <path d="M34 30 L42 16 L48 29 L56 15 L61 29 L70 18 L72 32 Q52 24 34 30Z" fill="#FEA619"/>
+    <circle cx="62" cy="38" r="4" fill="#271813"/><circle cx="63.5" cy="36.5" r="1.4" fill="#fff"/>
+    <path d="M72 47 Q80 50 86 46" stroke="#271813" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="52" cy="47" r="5" fill="#F4A261" opacity=".8"/>
+    <ellipse cx="50" cy="68" rx="15" ry="11" fill="#FFF3D6"/>
+    <path d="M36 78 L36 88 M64 78 L64 88" stroke="#7FB069" stroke-width="9" stroke-linecap="round"/>
+    <path d="M20 74 Q6 76 4 86 Q16 88 24 82Z" fill="#7FB069"/>
+   </svg>
+   <span>PlayPrint</span><span class="brand-sub">Kids Activity Studio</span>
+  </a>
+  <nav aria-label="Navigasi halaman">
+   <a href="#fitur">Fitur</a>
+   <a href="#cara-pakai">Cara Pakai</a>
+   <a href="#faq">FAQ</a>
+   <a class="cta" href="#studio">Buat Worksheet Gratis</a>
+  </nav>
+ </div>
+
+ <section class="hero" aria-labelledby="hero-title">
+  <div>
+   <span class="eyebrow">🦕 Worksheet anak siap print — gratis, tanpa login</span>
+   <h1 id="hero-title">Bikin worksheet anak <span class="hl">siap print</span> dalam <span class="hl2">kurang dari semenit</span></h1>
+   <p class="lede">Pilih aktivitas dan usia anak, lalu print. Ada <b>Coloring</b>, <b>Puzzle</b>, dan <b>Tracing</b> untuk usia <b>3–12 tahun</b> — semuanya hitam-putih biar <b>hemat tinta</b>, dan setiap halaman bisa dibuat baru lagi tanpa batas.</p>
+   <div class="hero-ctas">
+    <a class="cta" href="#studio">Buat Worksheet Gratis ↓</a>
+    <a class="cta ghost" href="#fitur">Lihat Fiturnya</a>
+   </div>
+   <ul class="trust">
+    <li><span class="tick" aria-hidden="true">✓</span> 100% gratis</li>
+    <li><span class="tick" aria-hidden="true">✓</span> Tanpa daftar / login</li>
+    <li><span class="tick" aria-hidden="true">✓</span> Hitam-putih, hemat tinta</li>
+    <li><span class="tick" aria-hidden="true">✓</span> Kertas A4 &amp; US Letter</li>
+   </ul>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+   <div class="mock-sheet back">
+    <svg viewBox="0 0 100 100">
+     <path d="M6 6 H94 V94 M6 6 V70 H34 V34 H62 V58 H22 M94 30 H74 V82 H46 V94 M6 94 H30" fill="none" stroke="#000" stroke-width="2.4"/>
+     <path d="M14 14 H50 V46 H86" fill="none" stroke="#000" stroke-width="3" opacity=".28" stroke-linecap="round"/>
+    </svg>
+   </div>
+   <div class="mock-sheet front">
+    <div class="namedate"><span>Name:</span><span>Date:</span></div>
+    <h3>Color the T-Rex!</h3>
+    <p>Use your favorite colors. Stay inside the lines!</p>
+    <svg viewBox="0 0 100 100">
+     <g fill="#fff" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 62 Q6 78 16 84 Q30 78 38 70 L44 84 L54 84 L52 70 Q66 74 70 62 L84 58 L78 50 L90 46 Q94 34 84 28 Q66 18 52 30 Q40 42 30 50 Q20 56 14 62Z"/>
+      <path d="M58 62 Q66 66 64 72" fill="none"/>
+      <path d="M78 50 L82 56 L86 50 M70 52 L74 58" fill="none"/>
+      <circle cx="46" cy="52" r="4"/><circle cx="36" cy="60" r="3"/>
+      <path d="M18 8 L21 16 L29 17 L23 22 L25 30 L18 25 L11 30 L13 22 L7 17 L15 16Z"/>
+      <path d="M84 6 L86.5 12.5 L93 13 L88 17.5 L89.5 24 L84 20 L78.5 24 L80 17.5 L75 13 L81.5 12.5Z"/>
+     </g>
+     <circle cx="76" cy="36" r="3" fill="#000"/>
+    </svg>
+   </div>
+   <span class="chip free">GRATIS</span>
+   <span class="chip age">Usia 3–12 tahun</span>
+  </div>
+ </section>
+</div>
+
+<section class="section no-print" id="fitur" aria-labelledby="fitur-title">
+ <h2 id="fitur-title">Tiga aktivitas favorit anak, satu studio</h2>
+ <p class="sub">Semua worksheet dibuat otomatis dan selalu baru — klik <b>New page</b> untuk variasi lain, lalu print atau simpan sebagai PDF. Isi worksheet-nya berbahasa Inggris sederhana, cocok sekalian buat latihan kosakata.</p>
+ <div class="cards">
+  <article class="card">
+   <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="#fff" stroke="#A43700" stroke-width="3" stroke-linejoin="round">
+     <ellipse cx="50" cy="24" rx="11" ry="15"/>
+     <ellipse cx="50" cy="24" rx="11" ry="15" transform="rotate(72 50 40)"/>
+     <ellipse cx="50" cy="24" rx="11" ry="15" transform="rotate(144 50 40)"/>
+     <ellipse cx="50" cy="24" rx="11" ry="15" transform="rotate(216 50 40)"/>
+     <ellipse cx="50" cy="24" rx="11" ry="15" transform="rotate(288 50 40)"/>
+     <circle cx="50" cy="40" r="10" fill="#FEA619"/>
+     <path d="M50 52 L50 92" fill="none" stroke="#3E7C2B"/>
+     <path d="M50 74 Q32 74 28 58 Q46 56 50 74Z" fill="#DCEFD2" stroke="#3E7C2B"/>
+    </svg>
+   </div>
+   <h3>Coloring <span class="id">· Mewarnai</span></h3>
+   <p>Gambar garis besar dan jelas, siap diwarnai pakai krayon, pensil warna, atau spidol.</p>
+   <ul>
+    <li>Gambar besar untuk usia 3–5</li>
+    <li>Scene 6 objek untuk usia 6–8</li>
+    <li>Mandala detail untuk usia 9–12</li>
+    <li>Tema Animals, Nature, Vehicles &amp; Dinosaurs</li>
+   </ul>
+  </article>
+  <article class="card">
+   <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="none" stroke="#A43700" stroke-width="3.4" stroke-linecap="round">
+     <path d="M10 12 H90 V88 M10 12 V64 H38 V36 H66 V60 H26 M90 34 H74 V78 H50 V88 M10 88 H34"/>
+     <path d="M18 20 H52 V48 H82" stroke="#3E7C2B" stroke-width="4" opacity=".55"/>
+    </svg>
+   </div>
+   <h3>Puzzle <span class="id">· Teka-teki</span></h3>
+   <p>Latihan logika dan fokus yang terasa seperti bermain — tingkat kesulitannya naik mengikuti usia.</p>
+   <ul>
+    <li>Maze 3 level, dari mudah sampai menantang</li>
+    <li>Shadow matching &amp; word search</li>
+    <li>Sudoku 4×4, 6×6, dan 9×9</li>
+    <li>Answer key opsional di halaman 2</li>
+   </ul>
+  </article>
+  <article class="card">
+   <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 110 100">
+     <line x1="6" y1="82" x2="104" y2="82" stroke="#B9B9B9" stroke-width="2"/>
+     <line x1="6" y1="34" x2="104" y2="34" stroke="#D8D8D8" stroke-width="2" stroke-dasharray="4 4"/>
+     <text x="14" y="82" font-family="Nunito,sans-serif" font-weight="900" font-size="58" fill="#271813">A</text>
+     <text x="56" y="82" font-family="Nunito,sans-serif" font-weight="900" font-size="58" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="4 3">a</text>
+     <circle cx="58" cy="40" r="4" fill="#A43700"/>
+    </svg>
+   </div>
+   <h3>Tracing <span class="id">· Menebalkan</span></h3>
+   <p>Latihan motorik halus dan menulis, dari garis sederhana sampai tulisan sambung.</p>
+   <ul>
+    <li>Garis, bentuk, huruf kapital &amp; angka</li>
+    <li>Huruf kecil dan kata pendek</li>
+    <li>Cursive words &amp; sentences</li>
+    <li>Contoh, garis putus-putus, lalu ruang latihan</li>
+   </ul>
+  </article>
+ </div>
+
+ <div class="perks">
+  <div class="perk">
+   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#A43700" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 L20 3 M16 7 L19 10 M13.5 9.5 L16 12"/></svg></span>
+   <div><b>Answer key buat orang tua</b><p>Puzzle bisa dilengkapi kunci jawaban yang tercetak di halaman 2 — gampang ngeceknya.</p></div>
+  </div>
+  <div class="perk">
+   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#A43700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></span>
+   <div><b>Variasi tanpa batas</b><p>Klik <b>New page</b> untuk worksheet baru. Nomor Page # yang sama selalu menghasilkan halaman yang sama.</p></div>
+  </div>
+  <div class="perk">
+   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#A43700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
+   <div><b>Download siap cetak</b><p>Ukuran A4 dan US Letter, hitam-putih hemat tinta. File worksheet-nya tinggal dibuka lalu di-print atau disimpan sebagai PDF.</p></div>
+  </div>
+ </div>
+
+ <div class="ages">
+  <h2>Disesuaikan dengan usia anak</h2>
+  <p class="sub">Tinggal pilih levelnya — ukuran gambar, tingkat kesulitan, dan jenis aktivitasnya menyesuaikan otomatis.</p>
+  <div class="age-grid">
+   <article class="age-card">
+    <span class="range">3–5 TAHUN</span>
+    <h3>🥚 Hatchling</h3>
+    <p>Gambar mewarnai besar, maze mudah, shadow matching, dan tracing garis, bentuk, huruf kapital, serta angka.</p>
+   </article>
+   <article class="age-card">
+    <span class="range">6–8 TAHUN</span>
+    <h3>🦎 Jr. Dino</h3>
+    <p>Scene mewarnai, maze sedang, word search, sudoku 4×4, huruf kecil, dan kata pendek.</p>
+   </article>
+   <article class="age-card">
+    <span class="range">9–12 TAHUN</span>
+    <h3>🦖 T-Rex Pro</h3>
+    <p>Mandala detail, maze sulit, word search besar, sudoku 6×6 &amp; 9×9, sampai cursive sentences.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section no-print" id="cara-pakai" aria-labelledby="cara-title">
+ <h2 id="cara-title">Cara pakainya gampang banget</h2>
+ <p class="sub">Nggak perlu install aplikasi, nggak perlu bikin akun. Buka halamannya, buat worksheet-nya, print — selesai.</p>
+ <ol class="steps">
+  <li>
+   <span class="num" aria-hidden="true">1</span>
+   <h3>Pilih aktivitas &amp; usia</h3>
+   <p>Tentukan Coloring, Puzzle, atau Tracing, lalu pilih level usia anak dan temanya.</p>
+  </li>
+  <li>
+   <span class="num" aria-hidden="true">2</span>
+   <h3>Klik “New page”</h3>
+   <p>Belum cocok? Klik New page untuk variasi baru, sampai ketemu halaman yang pas.</p>
+  </li>
+  <li>
+   <span class="num" aria-hidden="true">3</span>
+   <h3>Download, lalu print</h3>
+   <p>Klik Download Worksheet, buka file-nya, lalu print di rumah atau simpan sebagai PDF.</p>
+  </li>
+ </ol>
+</section>
+
+<section class="section no-print" id="faq" aria-labelledby="faq-title">
+ <h2 id="faq-title">Sering ditanyakan</h2>
+ <div class="faq">
+  <details>
+   <summary>Beneran gratis?</summary>
+   <p>Iya, gratis. Semua aktivitas — Coloring, Puzzle, dan Tracing untuk semua usia — bisa langsung dipakai dan dicetak dari halaman ini, tanpa biaya dan tanpa batas jumlah halaman.</p>
+  </details>
+  <details>
+   <summary>Perlu bikin akun atau login dulu?</summary>
+   <p>Nggak perlu. Nggak ada form pendaftaran dan nggak ada data yang perlu kamu isi. Buka halaman ini, langsung buat worksheet-nya.</p>
+  </details>
+  <details>
+   <summary>Bisa print di rumah?</summary>
+   <p>Bisa banget. Klik tombol Download Worksheet untuk mengunduh file lembar worksheet-nya, buka file itu di browser, lalu print pakai printer kamu atau pilih “Save as PDF”. Worksheet-nya hitam-putih jadi hemat tinta, dan yang tercetak hanya lembar worksheet-nya — menu di layar tidak ikut. Kamu juga bisa mencetak langsung dari halaman ini pakai menu Print di browser (Ctrl/Cmd + P).</p>
+  </details>
+  <details>
+   <summary>Ukuran kertasnya apa?</summary>
+   <p>Ada dua pilihan: A4 (paling umum di Indonesia) dan US Letter. Pilih di bagian Paper size sebelum print, biar hasilnya pas di kertas kamu.</p>
+  </details>
+  <details>
+   <summary>Buat anak usia berapa?</summary>
+   <p>Usia 3–12 tahun, dibagi tiga level: Hatchling (3–5), Jr. Dino (6–8), dan T-Rex Pro (9–12). Setiap level punya jenis aktivitas dan tingkat kesulitan yang disesuaikan.</p>
+  </details>
+ </div>
+</section>
+
+<div class="studio-head no-print" id="studio">
+ <div>
+  <h2>Studio Worksheet 🦕</h2>
+  <p>Pilih aktivitasnya di bawah ini, lalu download worksheet-nya. Selamat bermain dan belajar!</p>
+ </div>
+ <span class="badge" id="paperBadge">A4 · B&amp;W Vector</span>
+</div>
+<div class="footprints no-print" aria-hidden="true">🐾 🐾 🐾</div>
+
+<main class="studio">
+ <section class="rail no-print" aria-label="Worksheet controls">
+  <h2><span class="step">1</span>Choose activity</h2>
+  <div class="seg" role="radiogroup" aria-label="Activity" id="activityGroup">
+   <button role="radio" data-v="coloring" aria-checked="true">🎨 Coloring</button>
+   <button role="radio" data-v="puzzle" aria-checked="false">🧩 Puzzle</button>
+   <button role="radio" data-v="tracing" aria-checked="false">✏️ Tracing</button>
+  </div>
+
+  <h2><span class="step">2</span>Age range</h2>
+  <div class="seg age" role="radiogroup" aria-label="Age range" id="ageGroup">
+   <button role="radio" data-v="3-5" aria-checked="true">3–5<small>🥚 Hatchling</small></button>
+   <button role="radio" data-v="6-8" aria-checked="false">6–8<small>🦎 Jr. Dino</small></button>
+   <button role="radio" data-v="9-12" aria-checked="false">9–12<small>🦖 T-Rex Pro</small></button>
+  </div>
+
+  <h2><span class="step">3</span>Type &amp; theme</h2>
+  <label class="fld" for="subtypeSel">Activity type</label>
+  <select id="subtypeSel"></select>
+  <div id="themeWrap" style="margin-top:12px">
+   <label class="fld" for="themeSel">Theme</label>
+   <select id="themeSel">
+    <option value="animals">🐱 Animals</option>
+    <option value="nature">🌳 Nature</option>
+    <option value="vehicles">🚗 Vehicles</option>
+    <option value="dinosaurs">🦕 Dinosaurs</option>
+   </select>
+  </div>
+
+  <div class="switchrow" id="keyRow">
+   <div class="txt"><b>Include answer key</b><p id="keyHint">Puzzles only — prints on page 2.</p></div>
+   <button class="switch" id="keySwitch" role="switch" aria-checked="false" aria-label="Include answer key" disabled>
+    <span class="track"></span><span class="knob"></span>
+   </button>
+  </div>
+
+  <h2><span class="step">4</span>Paper size</h2>
+  <div class="seg two" role="radiogroup" aria-label="Paper size" id="paperGroup">
+   <button role="radio" data-v="A4" aria-checked="true">A4</button>
+   <button role="radio" data-v="Letter" aria-checked="false">US Letter</button>
+  </div>
+
+  <div class="actions">
+   <button class="btn new" id="newBtn">↻ New page</button>
+   <button class="btn print" id="printBtn">⬇ Download Worksheet</button>
+  </div>
+  <p class="hint">Download mengunduh file worksheet siap cetak — buka file-nya lalu print atau <b>“Save as PDF”</b>. Bisa juga print langsung dari halaman ini (Ctrl/Cmd + P); hanya worksheet yang tercetak, hitam-putih hemat tinta. Page # yang sama selalu menghasilkan worksheet yang sama.</p>
+ </section>
+
+ <section class="stage" aria-label="Worksheet preview">
+  <div class="preview-meta no-print">
+   <h2 id="previewTitle">Preview</h2>
+   <span class="seed" id="seedBadge">Page #101</span>
+   <span class="sub" id="previewSub"></span>
+  </div>
+  <div id="sheets"></div>
+ </section>
+</main>
+
+<footer class="site no-print">
+ <div class="fbrand"><span>PlayPrint</span> Kids Activity Studio</div>
+ <p>Worksheet anak gratis siap print untuk usia 3–12 tahun — Coloring, Puzzle &amp; Tracing.<br>
+ Dibuat untuk orang tua dan guru. Selamat bermain, belajar, dan mewarnai! 🦕</p>
+</footer>
+
+<script>
+"use strict";
+/* ---------- seeded RNG ---------- */
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function makeRng(seedStr){
+ var a=hashStr(seedStr);
+ function rnd(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+ return{
+  next:rnd,
+  int:function(n){return Math.floor(rnd()*n)},
+  range:function(lo,hi){return lo+rnd()*(hi-lo)},
+  pick:function(arr){return arr[Math.floor(rnd()*arr.length)]},
+  shuffle:function(arr){var a2=arr.slice();for(var i=a2.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a2[i];a2[i]=a2[j];a2[j]=t}return a2}
+ };
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* ---------- original SVG object library (100x100 box, white fill / black stroke) ---------- */
+var SHAPES={
+cat:'<path d="M72 78 Q94 76 92 54 Q90 40 80 44 Q88 58 74 66Z"/><ellipse cx="50" cy="70" rx="27" ry="21"/><path d="M30 34 L26 14 L44 24Z"/><path d="M70 34 L74 14 L56 24Z"/><circle cx="50" cy="40" r="23"/><circle cx="41" cy="38" r="2.6" fill="#000"/><circle cx="59" cy="38" r="2.6" fill="#000"/><path d="M46 47 L54 47 L50 52Z" fill="#000"/><path d="M50 52 Q50 58 43 57 M50 52 Q50 58 57 57" fill="none"/><path d="M14 44 L30 47 M15 54 L30 51 M86 44 L70 47 M85 54 L70 51" fill="none"/><path d="M36 88 L36 92 M64 88 L64 92" fill="none"/>',
+fish:'<path d="M12 50 Q38 22 66 30 L88 14 Q84 50 88 86 L66 70 Q38 78 12 50Z"/><path d="M40 32 Q50 50 40 68" fill="none"/><circle cx="30" cy="44" r="3" fill="#000"/><path d="M14 54 Q22 58 28 54" fill="none"/><path d="M52 40 Q58 46 52 52 Q46 46 52 40Z"/><circle cx="86" cy="24" r="5"/><circle cx="93" cy="13" r="3.5"/>',
+apple:'<path d="M50 34 Q40 22 26 28 Q10 36 14 58 Q18 84 34 90 Q44 93 50 88 Q56 93 66 90 Q82 84 86 58 Q90 36 74 28 Q60 22 50 34Z"/><path d="M50 32 Q50 18 58 10" fill="none"/><path d="M56 16 Q72 4 84 12 Q78 28 60 26 Q54 22 56 16Z"/><path d="M30 44 Q26 58 32 70" fill="none"/>',
+sun:'<circle cx="50" cy="50" r="24"/><path d="M50 8 L50 18 M50 82 L50 92 M8 50 L18 50 M82 50 L92 50 M20 20 L27 27 M73 73 L80 80 M80 20 L73 27 M27 73 L20 80" fill="none"/><circle cx="42" cy="46" r="2.6" fill="#000"/><circle cx="58" cy="46" r="2.6" fill="#000"/><path d="M40 56 Q50 65 60 56" fill="none"/><circle cx="35" cy="54" r="4"/><circle cx="65" cy="54" r="4"/>',
+car:'<path d="M14 66 L18 48 Q20 42 30 40 L40 26 Q43 21 50 21 L64 21 Q71 21 75 27 L83 40 Q90 43 90 50 L90 66 Q90 70 85 70 L80 70 A11 11 0 0 0 58 70 L42 70 A11 11 0 0 0 20 70 L15 70 Q12 70 14 66Z"/><path d="M42 40 L49 27 L49 40Z M54 40 L54 27 L65 27 L72 40Z"/><circle cx="31" cy="70" r="10"/><circle cx="31" cy="70" r="4"/><circle cx="69" cy="70" r="10"/><circle cx="69" cy="70" r="4"/><circle cx="85" cy="54" r="3.5"/><path d="M16 54 L24 54" fill="none"/>',
+house:'<path d="M14 46 L50 16 L86 46 L78 46 L78 86 L22 86 L22 46Z"/><rect x="43" y="62" width="15" height="24"/><circle cx="54" cy="74" r="1.8" fill="#000"/><rect x="28" y="52" width="12" height="12"/><path d="M34 52 L34 64 M28 58 L40 58" fill="none"/><rect x="62" y="52" width="12" height="12"/><path d="M68 52 L68 64 M62 58 L74 58" fill="none"/><path d="M64 28 L64 16 L74 16 L74 34" fill="none"/><circle cx="50" cy="38" r="5"/>',
+tree:'<path d="M45 88 L47 62 L53 62 L55 88Z"/><circle cx="50" cy="36" r="24"/><circle cx="30" cy="50" r="15"/><circle cx="70" cy="50" r="15"/><circle cx="40" cy="34" r="3.4"/><circle cx="60" cy="28" r="3.4"/><circle cx="54" cy="46" r="3.4"/><circle cx="34" cy="52" r="3"/><circle cx="68" cy="52" r="3"/><path d="M24 90 Q50 84 76 90" fill="none"/>',
+flower:'<path d="M50 52 L50 90" fill="none"/><path d="M50 72 Q32 72 28 56 Q46 54 50 72Z"/><path d="M50 80 Q68 80 72 64 Q54 62 50 80Z"/><ellipse cx="50" cy="22" rx="10" ry="14"/><ellipse cx="50" cy="22" rx="10" ry="14" transform="rotate(72 50 38)"/><ellipse cx="50" cy="22" rx="10" ry="14" transform="rotate(144 50 38)"/><ellipse cx="50" cy="22" rx="10" ry="14" transform="rotate(216 50 38)"/><ellipse cx="50" cy="22" rx="10" ry="14" transform="rotate(288 50 38)"/><circle cx="50" cy="38" r="10"/><circle cx="46" cy="36" r="1.8" fill="#000"/><circle cx="54" cy="36" r="1.8" fill="#000"/><path d="M45 42 Q50 46 55 42" fill="none"/>',
+star:'<path d="M50 8 L61 38 L93 39 L67 59 L76 90 L50 71 L24 90 L33 59 L7 39 L39 38Z"/><circle cx="43" cy="50" r="2.4" fill="#000"/><circle cx="57" cy="50" r="2.4" fill="#000"/><path d="M43 58 Q50 63 57 58" fill="none"/>',
+boat:'<path d="M52 12 L52 56 L80 56Z"/><path d="M46 24 L46 56 L24 56Z"/><path d="M52 12 L66 17 L52 23Z"/><path d="M12 64 L88 64 L78 84 L24 84Z"/><path d="M30 74 L72 74" fill="none"/><path d="M8 92 Q20 86 32 92 Q44 98 56 92 Q68 86 80 92 Q88 96 94 92" fill="none"/>',
+butterfly:'<ellipse cx="28" cy="34" rx="20" ry="15" transform="rotate(-24 28 34)"/><ellipse cx="72" cy="34" rx="20" ry="15" transform="rotate(24 72 34)"/><ellipse cx="31" cy="64" rx="16" ry="13" transform="rotate(24 31 64)"/><ellipse cx="69" cy="64" rx="16" ry="13" transform="rotate(-24 69 64)"/><ellipse cx="50" cy="52" rx="7" ry="24"/><circle cx="50" cy="24" r="8"/><path d="M46 18 Q38 6 30 8 M54 18 Q62 6 70 8" fill="none"/><circle cx="30" cy="8" r="3"/><circle cx="70" cy="8" r="3"/><circle cx="28" cy="34" r="5"/><circle cx="72" cy="34" r="5"/><circle cx="47" cy="23" r="1.7" fill="#000"/><circle cx="53" cy="23" r="1.7" fill="#000"/>',
+balloon:'<ellipse cx="50" cy="36" rx="27" ry="31"/><path d="M50 5 Q34 30 42 66 M50 5 Q66 30 58 66" fill="none"/><path d="M42 66 L58 66 L54 74 L46 74Z"/><path d="M46 74 L42 84 M54 74 L58 84" fill="none"/><rect x="40" y="84" width="20" height="12"/><path d="M40 90 L60 90" fill="none"/>',
+bird:'<path d="M28 74 Q18 50 36 36 Q44 20 62 22 Q78 24 80 38 L94 44 L80 50 Q82 72 62 80 Q42 88 28 74Z"/><path d="M38 52 Q54 44 62 58 Q50 70 38 62Z"/><circle cx="66" cy="36" r="3" fill="#000"/><path d="M28 68 L12 80 L30 80Z"/><path d="M48 84 L48 92 M60 83 L60 92" fill="none"/><path d="M42 92 L54 92 M54 92 L66 92" fill="none"/>',
+dog:'<ellipse cx="50" cy="68" rx="26" ry="20"/><path d="M28 30 Q14 34 18 54 Q20 66 30 60Z"/><path d="M72 30 Q86 34 82 54 Q80 66 70 60Z"/><circle cx="50" cy="42" r="24"/><ellipse cx="50" cy="52" rx="11" ry="8"/><circle cx="50" cy="47" r="3.6" fill="#000"/><path d="M50 51 L50 56 M50 56 Q44 60 40 57 M50 56 Q56 60 60 57" fill="none"/><circle cx="40" cy="38" r="2.6" fill="#000"/><circle cx="60" cy="38" r="2.6" fill="#000"/><circle cx="34" cy="70" r="6"/><path d="M74 76 Q90 72 88 58" fill="none"/>',
+rocket:'<path d="M50 6 Q68 24 68 52 L32 52 Q32 24 50 6Z"/><circle cx="50" cy="34" r="9"/><path d="M32 46 Q18 58 20 76 L34 64Z"/><path d="M68 46 Q82 58 80 76 L66 64Z"/><path d="M38 64 L62 64 L58 76 L42 76Z"/><path d="M42 80 Q50 96 58 80 Q54 86 50 84 Q46 86 42 80Z"/><circle cx="20" cy="20" r="2.4"/><circle cx="84" cy="28" r="2.4"/><circle cx="78" cy="12" r="1.8"/>',
+trex:'<path d="M14 62 Q6 78 16 84 Q30 78 38 70 L44 84 L54 84 L52 70 Q66 74 70 62 L84 58 L78 50 L90 46 Q94 34 84 28 Q66 18 52 30 Q40 42 30 50 Q20 56 14 62Z"/><path d="M58 62 Q66 66 64 72" fill="none"/><circle cx="76" cy="36" r="3" fill="#000"/><path d="M78 50 L82 56 L86 50 M70 52 L74 58" fill="none"/><path d="M30 84 L30 90 M48 84 L48 90" fill="none"/><circle cx="46" cy="52" r="4"/><circle cx="36" cy="60" r="3"/>',
+triceratops:'<circle cx="34" cy="42" r="24"/><ellipse cx="64" cy="62" rx="28" ry="19"/><path d="M34 30 L30 14 L42 26Z"/><path d="M22 40 L8 36 L20 48Z"/><circle cx="38" cy="42" r="3" fill="#000"/><path d="M18 56 Q28 62 38 58" fill="none"/><path d="M50 78 L50 90 M74 78 L74 90" fill="none"/><path d="M90 56 Q98 62 94 72" fill="none"/><circle cx="62" cy="56" r="4"/><circle cx="76" cy="66" r="3"/>',
+stegosaurus:'<path d="M16 66 Q14 44 40 38 Q70 32 84 48 L94 40 L92 54 Q94 68 80 74 L78 88 L66 88 L64 76 L40 76 L38 88 L26 88 L24 74 Q16 74 16 66Z"/><path d="M30 42 L36 26 L44 40Z"/><path d="M48 37 L56 20 L63 36Z"/><path d="M66 39 L75 25 L80 42Z"/><path d="M12 62 L2 52 M14 70 L4 68" fill="none"/><circle cx="86" cy="50" r="2.6" fill="#000"/><circle cx="50" cy="58" r="4"/><circle cx="66" cy="62" r="3"/>',
+egg:'<path d="M50 8 Q76 22 78 54 Q80 84 50 88 Q20 84 22 54 Q24 22 50 8Z"/><path d="M24 52 L36 44 L46 54 L58 44 L68 54 L77 48" fill="none"/><circle cx="38" cy="32" r="5"/><circle cx="62" cy="26" r="4"/><circle cx="52" cy="72" r="5"/><circle cx="34" cy="70" r="3.4"/><path d="M16 92 Q50 86 84 92" fill="none"/>',
+volcano:'<path d="M36 34 L14 88 L86 88 L64 34 Q50 42 36 34Z"/><path d="M36 34 Q42 52 48 44 Q54 58 60 44 Q63 38 64 34 Q50 42 36 34Z"/><circle cx="42" cy="18" r="7"/><circle cx="56" cy="12" r="9"/><circle cx="68" cy="20" r="6"/><path d="M28 88 Q34 74 30 64 M72 88 Q66 74 70 64" fill="none"/><circle cx="50" cy="72" r="3.4"/>',
+fern:'<path d="M50 92 Q50 50 50 10" fill="none"/><path d="M50 78 Q30 74 20 58 Q38 58 50 70Z"/><path d="M50 78 Q70 74 80 58 Q62 58 50 70Z"/><path d="M50 58 Q32 54 24 40 Q40 40 50 50Z"/><path d="M50 58 Q68 54 76 40 Q60 40 50 50Z"/><path d="M50 38 Q36 34 30 22 Q44 22 50 32Z"/><path d="M50 38 Q64 34 70 22 Q56 22 50 32Z"/><path d="M50 22 Q44 12 50 4 Q56 12 50 22Z"/><path d="M28 92 Q50 86 72 92" fill="none"/>'
+};
+var SHAPE_LABEL={cat:"Cat",fish:"Fish",apple:"Apple",sun:"Sun",car:"Car",house:"House",tree:"Tree",flower:"Flower",star:"Star",boat:"Boat",butterfly:"Butterfly",balloon:"Balloon",bird:"Bird",dog:"Dog",rocket:"Rocket",trex:"T-Rex",triceratops:"Triceratops",stegosaurus:"Stegosaurus",egg:"Dino Egg",volcano:"Volcano",fern:"Fern"};
+var THEME_SHAPES={
+ animals:["cat","fish","butterfly","bird","dog"],
+ nature:["apple","sun","tree","flower","fern","butterfly"],
+ vehicles:["car","boat","balloon","rocket"],
+ dinosaurs:["trex","triceratops","stegosaurus","egg","volcano","fern"]
+};
+function shapeG(id,x,y,scale,sw,sil){
+ return '<g class="'+(sil?"sil":"")+'" transform="translate('+x+' '+y+') scale('+scale+')" fill="#fff" stroke="#000" stroke-width="'+(sw/scale)+'" stroke-linecap="round" stroke-linejoin="round">'+SHAPES[id]+'</g>';
+}
+function svgWrap(inner){return '<svg viewBox="0 0 180 250" role="img" aria-label="Worksheet activity">'+inner+'</svg>'}
+/* ---------- COLORING ---------- */
+function genColoring(req,rng){
+ var pool=THEME_SHAPES[req.theme]||THEME_SHAPES.animals;
+ if(req.age==="3-5"){
+  var id=rng.pick(pool);
+  var inner=shapeG(id,25,55,1.3,1.5,false)
+   +'<g transform="translate(12 18) scale(0.26)" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round">'+SHAPES.star+'</g><g transform="translate(142 18) scale(0.26)" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round">'+SHAPES.star+'</g>'
+   +'<path d="M14 228 Q50 216 90 228 Q130 240 166 228" fill="none" stroke="#000" stroke-width="1.5"/>';
+  return{title:"Color the "+SHAPE_LABEL[id]+"!",instruction:"Use your favorite colors. Stay inside the lines!",svg:svgWrap(inner)};
+ }
+ if(req.age==="6-8"){
+  var ids=rng.shuffle(pool.concat(pool)).slice(0,6);
+  var bg='<circle cx="152" cy="30" r="16" fill="#fff" stroke="#000" stroke-width="1.1"/>'
+   +'<path d="M152 6 L152 10 M152 50 L152 54 M128 30 L132 30 M172 30 L176 30 M135 13 L138 16 M166 44 L169 47 M169 13 L166 16 M138 44 L135 47" stroke="#000" stroke-width="1.1"/>'
+   +'<path d="M18 34 Q24 22 38 26 Q44 16 56 22 Q68 16 72 28 Q84 30 80 40 L22 40 Q14 40 18 34Z" fill="#fff" stroke="#000" stroke-width="1.1"/>'
+   +'<path d="M0 214 Q45 196 90 212 Q135 228 180 210 L180 250 L0 250Z" fill="#fff" stroke="#000" stroke-width="1.1"/>'
+   +'<path d="M8 232 l3-7 3 7 M160 236 l3-7 3 7 M84 240 l3-7 3 7" fill="none" stroke="#000" stroke-width="1"/>';
+  var pos=[[8,52],[66,50],[122,58],[10,132],[66,130],[122,134]];
+  pos=rng.shuffle(pos);
+  var objs=ids.map(function(id,i){var p=pos[i];return shapeG(id,p[0]+rng.range(-3,3),p[1]+rng.range(-3,3),0.52,1.05,false)}).join("");
+  return{title:"Color the Scene!",instruction:"Color every picture. Can you find all "+ids.length+" things?",svg:svgWrap(bg+objs)};
+ }
+ /* mandala 9-12 */
+ var fold=rng.pick([8,12,16]);
+ var style=rng.int(3);
+ var cx=90,cy=125,parts=[];
+ parts.push('<circle cx="'+cx+'" cy="'+cy+'" r="86" fill="#fff" stroke="#000" stroke-width="0.55"/>');
+ parts.push('<circle cx="'+cx+'" cy="'+cy+'" r="78" fill="none" stroke="#000" stroke-width="0.55"/>');
+ for(var i=0;i<fold;i++){
+  var a=i*360/fold;
+  var petal;
+  if(style===0)petal='<path d="M90 47 Q104 72 90 96 Q76 72 90 47Z"/>';
+  else if(style===1)petal='<path d="M90 47 L102 84 L78 84Z"/><circle cx="90" cy="70" r="6"/>';
+  else petal='<ellipse cx="90" cy="66" rx="11" ry="20"/><path d="M90 50 L90 82" fill="none"/>';
+  parts.push('<g transform="rotate('+a+' '+cx+' '+cy+')" fill="#fff" stroke="#000" stroke-width="0.55">'+petal+'</g>');
+  var a2=(i+0.5)*360/fold;
+  parts.push('<g transform="rotate('+a2+' '+cx+' '+cy+')" fill="#fff" stroke="#000" stroke-width="0.55"><circle cx="90" cy="55" r="5"/><path d="M90 86 Q98 98 90 108 Q82 98 90 86Z"/></g>');
+ }
+ parts.push('<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="#fff" stroke="#000" stroke-width="0.55"/>');
+ for(var j=0;j<fold;j++){
+  parts.push('<g transform="rotate('+(j*360/fold)+' '+cx+' '+cy+')" fill="#fff" stroke="#000" stroke-width="0.55"><path d="M90 97 Q97 108 90 118 Q83 108 90 97Z"/></g>');
+ }
+ var centerId=rng.pick(pool);
+ parts.push(shapeG(centerId,cx-19,cy-19,0.38,0.55,false));
+ return{title:"Mandala Coloring",instruction:"A "+fold+"-point mandala. Color it in a pattern — repeat your colors around the circle!",svg:svgWrap(parts.join(""))};
+}
+
+/* ---------- MAZE ---------- */
+function buildMaze(n,rng){
+ var cells=[],i,j;
+ for(j=0;j<n;j++){cells.push([]);for(i=0;i<n;i++)cells[j].push({v:false,w:[true,true,true,true]})} /* N E S W */
+ var stack=[[0,0]];cells[0][0].v=true;
+ var dirs=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+ while(stack.length){
+  var cur=stack[stack.length-1],x=cur[0],y=cur[1],opts=[];
+  dirs.forEach(function(d){var nx=x+d[0],ny=y+d[1];if(nx>=0&&ny>=0&&nx<n&&ny<n&&!cells[ny][nx].v)opts.push([nx,ny,d])});
+  if(!opts.length){stack.pop();continue}
+  var o=rng.pick(opts);
+  cells[y][x].w[o[2][2]]=false;cells[o[1]][o[0]].w[o[2][3]]=false;cells[o[1]][o[0]].v=true;
+  stack.push([o[0],o[1]]);
+ }
+ /* BFS solution */
+ var prev={},q=[[0,0]];prev["0,0"]=null;
+ while(q.length){
+  var c=q.shift();if(c[0]===n-1&&c[1]===n-1)break;
+  dirs.forEach(function(d,di){
+   if(cells[c[1]][c[0]].w[di])return;
+   var nx=c[0]+d[0],ny=c[1]+d[1],k=nx+","+ny;
+   if(nx<0||ny<0||nx>=n||ny>=n||k in prev)return;
+   prev[k]=c;q.push([nx,ny]);
+  });
+ }
+ var path=[],k2=(n-1)+","+(n-1);
+ while(k2){var p=k2.split(",");path.unshift([+p[0],+p[1]]);var pr=prev[k2];k2=pr?pr[0]+","+pr[1]:null}
+ return{cells:cells,path:path};
+}
+function mazeSvg(n,rng,showSolution){
+ var m=buildMaze(n,rng);
+ var size=156,x0=12,y0=42,cs=size/n,sw=n<=6?1.6:(n<=12?1.1:0.8);
+ var s='<text x="'+x0+'" y="30" font-family="Nunito,sans-serif" font-weight="900" font-size="10">★ START</text>';
+ s+='<path d="M'+(x0+cs/2)+' 34 L'+(x0+cs/2)+' '+y0+'" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>';
+ s+='<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#000"/></marker></defs>';
+ var lines=[];
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+  var c=m.cells[y][x],px=x0+x*cs,py=y0+y*cs;
+  if(c.w[0]&&!(x===0&&y===0))lines.push("M"+px+" "+py+"H"+(px+cs));
+  if(c.w[3])lines.push("M"+px+" "+py+"V"+(py+cs));
+  if(y===n-1&&c.w[2]&&!(x===n-1))lines.push("M"+px+" "+(py+cs)+"H"+(px+cs));
+  if(x===n-1&&c.w[1])lines.push("M"+(px+cs)+" "+py+"V"+(py+cs));
+ }
+ s+='<path d="'+lines.join(" ")+'" stroke="#000" stroke-width="'+sw+'" fill="none" stroke-linecap="square"/>';
+ if(showSolution){
+  var pts=m.path.map(function(p){return (x0+(p[0]+0.5)*cs)+","+(y0+(p[1]+0.5)*cs)}).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="#000" stroke-width="'+Math.max(1.6,cs*0.34)+'" opacity="0.32" stroke-linejoin="round" stroke-linecap="round"/>';
+ }
+ var fx=x0+size-cs/2;
+ s+='<text x="'+(x0+size)+'" y="'+(y0+size+24)+'" text-anchor="end" font-family="Nunito,sans-serif" font-weight="900" font-size="10">🏁 FINISH</text>';
+ s+='<path d="M'+fx+' '+(y0+size)+' L'+fx+' '+(y0+size+10)+'" stroke="#000" stroke-width="1.4"/>';
+ s+='<text x="90" y="242" text-anchor="middle" font-size="8.5" fill="#333">🦕 Help the little dino find the way out!</text>';
+ return svgWrap(s);
+}
+function genMaze(req,rng){
+ var n=req.age==="3-5"?6:(req.age==="6-8"?12:20);
+ /* regenerate identical maze for key by re-seeding */
+ return{
+  title:"Dino Maze",
+  instruction:"Draw a line from START to FINISH. Don't cross any walls!",
+  svg:mazeSvg(n,makeRng(req.seedKey),false),
+  answerSvg:mazeSvg(n,makeRng(req.seedKey),true)
+ };
+}
+
+/* ---------- SHADOW MATCHING ---------- */
+function genShadow(req,rng){
+ var pool=THEME_SHAPES[req.theme]||THEME_SHAPES.animals;
+ var ids=rng.shuffle(pool).slice(0,4);
+ var order=rng.shuffle([0,1,2,3]);
+ if(order.every(function(v,i){return v===i}))order=order.reverse();
+ var s="";
+ ids.forEach(function(id,i){
+  var y=18+i*58;
+  s+=shapeG(id,16,y,0.62,1.2,false);
+  s+='<circle cx="92" cy="'+(y+31)+'" r="3" fill="#000"/>';
+  s+='<circle cx="120" cy="'+(y+31)+'" r="3" fill="#fff" stroke="#000" stroke-width="1.2"/>';
+  var sid=ids[order[i]];
+  s+=shapeG(sid,128,y,0.62,1.2,true);
+ });
+ return{title:"Match the Shadow!",instruction:"Draw a line from each picture to its shadow.",svg:svgWrap(s),
+  answerSvg:svgWrap(s+order.map(function(src,i){
+   /* left row src connects to right row i */
+   return '<line x1="92" y1="'+(18+src*58+31)+'" x2="120" y2="'+(18+i*58+31)+'" stroke="#000" stroke-width="1.6" opacity="0.45"/>';
+  }).join(""))};
+}
+/* ---------- WORD SEARCH ---------- */
+var WORDS={
+ animals:["CAT","DOG","FISH","BIRD","LION","BEAR","FROG","DUCK","HORSE","SNAKE","MONKEY","RABBIT","TURTLE","PENGUIN","ELEPHANT","GIRAFFE"],
+ nature:["SUN","TREE","LEAF","RAIN","SNOW","STAR","MOON","RIVER","FLOWER","FOREST","OCEAN","CLOUD","APPLE","GRASS","MOUNTAIN","RAINBOW"],
+ vehicles:["CAR","BUS","BOAT","TRAIN","PLANE","BIKE","TRUCK","ROCKET","SHIP","TAXI","SCOOTER","HELICOPTER","SUBMARINE","BICYCLE","TRACTOR","AIRPLANE"],
+ dinosaurs:["TREX","EGG","FOSSIL","DINO","CLAW","TAIL","FERN","VOLCANO","RAPTOR","STEGO","TRICERA","JURASSIC","DIPLO","PTERO","ANKYLO","BRACHIO"]
+};
+var BLOCKLIST=["DAMN","HELL","SEX","ASS","POOP","HATE","KILL","DEAD","BUTT","FART"];
+function buildWordSearch(n,count,dirs,pool,rng){
+ for(var attempt=0;attempt<20;attempt++){
+  var words=rng.shuffle(pool.filter(function(w){return w.length<=n})).slice(0,count)
+    .sort(function(a,b){return b.length-a.length});
+  var grid=[],y,x;
+  for(y=0;y<n;y++){grid.push([]);for(x=0;x<n;x++)grid[y].push("")}
+  var placed=[],ok=true;
+  for(var wi=0;wi<words.length&&ok;wi++){
+   var w=words[wi],done=false;
+   for(var t=0;t<300&&!done;t++){
+    var d=rng.pick(dirs),sx=rng.int(n),sy=rng.int(n);
+    var ex=sx+d[0]*(w.length-1),ey=sy+d[1]*(w.length-1);
+    if(ex<0||ey<0||ex>=n||ey>=n)continue;
+    var fits=true;
+    for(var i=0;i<w.length;i++){var ch=grid[sy+d[1]*i][sx+d[0]*i];if(ch&&ch!==w[i]){fits=false;break}}
+    if(!fits)continue;
+    for(var i2=0;i2<w.length;i2++)grid[sy+d[1]*i2][sx+d[0]*i2]=w[i2];
+    placed.push({w:w,x:sx,y:sy,dx:d[0],dy:d[1]});done=true;
+   }
+   if(!done)ok=false;
+  }
+  if(!ok)continue;
+  /* filler, avoiding blocklist words in rows/cols */
+  for(var f=0;f<30;f++){
+   var g2=grid.map(function(r){return r.map(function(c){return c||"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[rng.int(26)]})});
+   var bad=false;
+   var lines=[];
+   for(y=0;y<n;y++){lines.push(g2[y].join(""));var col="";for(x=0;x<n;x++)col+=g2[x][y];lines.push(col)}
+   for(var li=0;li<lines.length&&!bad;li++)for(var bi=0;bi<BLOCKLIST.length;bi++)
+     if(lines[li].indexOf(BLOCKLIST[bi])>=0||lines[li].split("").reverse().join("").indexOf(BLOCKLIST[bi])>=0)bad=true;
+   if(!bad)return{grid:g2,placed:placed};
+  }
+ }
+ return null;
+}
+function wordSearchSvg(data,n,showKey){
+ var size=162,x0=9,y0=6,cs=size/n,fs=n<=10?9.5:7.2;
+ var s='<rect x="'+x0+'" y="'+y0+'" width="'+size+'" height="'+size+'" fill="#fff" stroke="#000" stroke-width="1.2"/>';
+ if(showKey){
+  data.placed.forEach(function(p){
+   s+='<line x1="'+(x0+(p.x+0.5)*cs)+'" y1="'+(y0+(p.y+0.5)*cs)+'" x2="'+(x0+(p.x+p.dx*(p.w.length-1)+0.5)*cs)+'" y2="'+(y0+(p.y+p.dy*(p.w.length-1)+0.5)*cs)+'" stroke="#000" stroke-width="'+(cs*0.72)+'" opacity="0.22" stroke-linecap="round"/>';
+  });
+ }
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+  s+='<text x="'+(x0+(x+0.5)*cs)+'" y="'+(y0+(y+0.5)*cs+fs*0.36)+'" text-anchor="middle" font-family="Spline Sans Mono,monospace" font-weight="700" font-size="'+fs+'">'+data.grid[y][x]+'</text>';
+ }
+ var words=data.placed.map(function(p){return p.w}).sort();
+ var cols=n<=10?3:4,perCol=Math.ceil(words.length/cols);
+ words.forEach(function(w,i){
+  var col=Math.floor(i/perCol),row=i%perCol;
+  var wx=14+col*(162/cols),wy=y0+size+20+row*13;
+  s+='<text x="'+wx+'" y="'+wy+'" font-family="Nunito,sans-serif" font-weight="800" font-size="9.5">☐ '+w+'</text>';
+ });
+ return svgWrap(s);
+}
+function genWordSearch(req,rng){
+ var big=req.age==="9-12";
+ var n=big?15:10,count=big?12:6;
+ var dirs=big?[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[0,1]];
+ var data=buildWordSearch(n,count,dirs,WORDS[req.theme]||WORDS.animals,rng);
+ if(!data)return{title:"Word Search",instruction:"Oops — tap New page to try again!",svg:svgWrap('<text x="90" y="125" text-anchor="middle" font-size="12">Tap “New page” 🦕</text>')};
+ var themeName={animals:"Animals",nature:"Nature",vehicles:"Vehicles",dinosaurs:"Dinosaurs"}[req.theme];
+ return{
+  title:themeName+" Word Search",
+  instruction:"Find and circle the "+count+" hidden words."+(big?" Words can go forwards, backwards, and diagonally!":" Words go across or down."),
+  svg:wordSearchSvg(data,n,false),
+  answerSvg:wordSearchSvg(data,n,true)
+ };
+}
+
+/* ---------- SUDOKU ---------- */
+function sudokuBox(n){return n===4?[2,2]:(n===6?[2,3]:[3,3])} /* [boxH,boxW] */
+function sudokuCandidates(g,n,x,y){
+ var used={},i,j,b=sudokuBox(n);
+ for(i=0;i<n;i++){used[g[y][i]]=1;used[g[i][x]]=1}
+ var bx=Math.floor(x/b[1])*b[1],by=Math.floor(y/b[0])*b[0];
+ for(j=by;j<by+b[0];j++)for(i=bx;i<bx+b[1];i++)used[g[j][i]]=1;
+ var out=[];for(i=1;i<=n;i++)if(!used[i])out.push(i);
+ return out;
+}
+function sudokuCount(g,n,cap){
+ var best=null,bestC=null;
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(!g[y][x]){
+  var c=sudokuCandidates(g,n,x,y);
+  if(!c.length)return 0;
+  if(!bestC||c.length<bestC.length){best=[x,y];bestC=c;if(c.length===1)break}
+ }
+ if(!best)return 1;
+ var total=0;
+ for(var i=0;i<bestC.length;i++){
+  g[best[1]][best[0]]=bestC[i];
+  total+=sudokuCount(g,n,cap);
+  g[best[1]][best[0]]=0;
+  if(total>=cap)return total;
+ }
+ return total;
+}
+function sudokuFull(n,rng){
+ var g=[],y;for(y=0;y<n;y++){g.push([]);for(var x=0;x<n;x++)g[y].push(0)}
+ function fill(){
+  var best=null,bestC=null;
+  for(var yy=0;yy<n;yy++)for(var xx=0;xx<n;xx++)if(!g[yy][xx]){
+   var c=sudokuCandidates(g,n,xx,yy);
+   if(!c.length)return false;
+   if(!bestC||c.length<bestC.length){best=[xx,yy];bestC=c}
+  }
+  if(!best)return true;
+  var order=rng.shuffle(bestC);
+  for(var i=0;i<order.length;i++){
+   g[best[1]][best[0]]=order[i];
+   if(fill())return true;
+   g[best[1]][best[0]]=0;
+  }
+  return false;
+ }
+ fill();return g;
+}
+function sudokuPuzzle(n,blanks,rng){
+ var sol=sudokuFull(n,rng);
+ var g=sol.map(function(r){return r.slice()});
+ var cells=[];
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++)cells.push([x,y]);
+ cells=rng.shuffle(cells);
+ var removed=0;
+ for(var i=0;i<cells.length&&removed<blanks;i++){
+  var cx=cells[i][0],cy=cells[i][1],keep=g[cy][cx];
+  g[cy][cx]=0;
+  var test=g.map(function(r){return r.slice()});
+  if(sudokuCount(test,n,2)!==1)g[cy][cx]=keep;else removed++;
+ }
+ return{puzzle:g,solution:sol};
+}
+function sudokuSvg(data,n,showKey){
+ var size=n===4?128:158,x0=(180-size)/2,y0=18,cs=size/n,b=sudokuBox(n);
+ var s='<rect x="'+x0+'" y="'+y0+'" width="'+size+'" height="'+size+'" fill="#fff" stroke="#000" stroke-width="2"/>';
+ for(var i=1;i<n;i++){
+  var thickV=i%b[1]===0,thickH=i%b[0]===0;
+  s+='<line x1="'+(x0+i*cs)+'" y1="'+y0+'" x2="'+(x0+i*cs)+'" y2="'+(y0+size)+'" stroke="#000" stroke-width="'+(thickV?1.8:0.55)+'"/>';
+  s+='<line x1="'+x0+'" y1="'+(y0+i*cs)+'" x2="'+(x0+size)+'" y2="'+(y0+i*cs)+'" stroke="#000" stroke-width="'+(thickH?1.8:0.55)+'"/>';
+ }
+ var fs=n===4?17:(n===6?13:10.5);
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+  var given=data.puzzle[y][x];
+  var val=showKey?data.solution[y][x]:given;
+  if(!val)continue;
+  s+='<text x="'+(x0+(x+0.5)*cs)+'" y="'+(y0+(y+0.5)*cs+fs*0.36)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="'+(given?"900":"700")+'" font-size="'+fs+'" fill="'+(given||!showKey?"#000":"#555")+'">'+val+'</text>';
+ }
+ s+='<text x="90" y="'+(y0+size+26)+'" text-anchor="middle" font-size="9.5" fill="#222">Every row, column, and box needs 1–'+n+', each exactly once.</text>';
+ s+='<text x="90" y="'+(y0+size+42)+'" text-anchor="middle" font-size="11">🦕 🥚 🦖</text>';
+ return svgWrap(s);
+}
+function genSudoku(req,rng){
+ var n=req.subtype==="sudoku4"?4:(req.subtype==="sudoku6"?6:9);
+ var blanks=n===4?7:(n===6?15:40);
+ var data=sudokuPuzzle(n,blanks,rng);
+ return{
+  title:n+"×"+n+" Sudoku",
+  instruction:"Fill the empty boxes with numbers 1–"+n+". No repeats in any row, column, or box!",
+  svg:sudokuSvg(data,n,false),
+  answerSvg:sudokuSvg(data,n,true)
+ };
+}
+/* ---------- TRACING glyph stroke data (single-stroke, 40 wide x 60 tall) ---------- */
+var GLYPH={
+A:"4,60 20,2 36,60;11,38 29,38",B:"8,60 8,2 24,2 32,10 32,20 24,29 8,29;24,29 34,37 34,50 26,60 8,60",
+C:"34,14 24,4 12,8 5,22 5,40 12,54 24,58 34,48",D:"8,60 8,2 22,2 34,16 34,44 22,60 8,60",
+E:"34,2 8,2 8,60 34,60;8,30 28,30",F:"34,2 8,2 8,60;8,30 27,30",
+G:"34,14 24,4 12,8 5,22 5,40 12,54 24,58 35,50 35,36 23,36",H:"8,2 8,60;32,2 32,60;8,31 32,31",
+I:"20,2 20,60;9,2 31,2;9,60 31,60",J:"33,2 33,46 26,58 14,58 7,48",
+K:"8,2 8,60;33,2 10,32;15,26 34,60",L:"9,2 9,60 34,60",
+M:"5,60 5,2 20,30 35,2 35,60",N:"7,60 7,2 33,60 33,2",
+O:"20,2 32,9 36,24 36,38 32,53 20,60 8,53 4,38 4,24 8,9 20,2",
+P:"8,60 8,2 25,2 33,10 33,22 25,31 8,31",Q:"20,2 32,9 36,24 36,38 32,53 20,60 8,53 4,38 4,24 8,9 20,2;24,44 36,60",
+R:"8,60 8,2 25,2 33,10 33,22 25,31 8,31;20,31 34,60",
+S:"33,13 24,4 12,7 8,17 13,27 28,34 33,43 28,55 15,58 6,49",
+T:"4,2 36,2;20,2 20,60",U:"7,2 7,42 13,56 20,60 27,56 33,42 33,2",
+V:"4,2 20,60 36,2",W:"3,2 11,60 20,24 29,60 37,2",
+X:"6,2 34,60;34,2 6,60",Y:"5,2 20,28 35,2;20,28 20,60",Z:"6,2 34,2 6,60 34,60",
+a:"30,28 30,60;30,34 21,27 11,30 7,42 11,56 21,60 30,53",
+b:"10,2 10,60;10,36 19,28 29,31 33,42 29,56 19,60 10,54",
+c:"31,34 23,28 12,31 7,42 11,56 22,60 31,54",
+d:"30,2 30,60;30,36 21,28 11,31 7,42 11,56 21,60 30,54",
+e:"8,44 32,44 30,33 20,28 10,33 7,45 12,57 23,60 32,54",
+f:"30,8 22,2 15,8 15,60;7,30 25,30",
+g:"30,28 30,56 24,66 12,66 7,58;30,34 21,27 11,30 7,42 11,56 21,60 30,53",
+h:"9,2 9,60;9,38 18,29 28,31 31,40 31,60",
+i:"20,30 20,60;20,16 20,17",j:"24,30 24,58 17,67 8,63;24,16 24,17",
+k:"9,2 9,60;30,29 12,46;17,41 31,60",l:"19,2 19,60",
+m:"7,60 7,29;7,38 15,29 23,32 24,60;24,38 31,30 36,36 36,60",
+n:"8,60 8,29;8,38 17,29 27,31 30,40 30,60",
+o:"20,28 30,33 33,44 29,56 20,60 10,56 7,44 10,33 20,28",
+p:"9,29 9,72;9,36 18,28 29,31 33,42 29,56 18,60 9,54",
+q:"31,29 31,72;31,36 22,28 11,31 7,42 11,56 22,60 31,54",
+r:"9,60 9,29;9,40 17,30 28,29",
+s:"30,35 22,28 12,31 10,39 16,45 27,49 29,55 21,61 10,57",
+t:"19,10 19,54 25,60 31,57;9,30 29,30",
+u:"8,29 8,50 14,59 22,59 30,50 30,29;30,50 30,60",
+v:"6,29 19,60 33,29",w:"3,29 10,60 18,38 26,60 35,29",
+x:"8,29 31,60;31,29 8,60",y:"7,29 19,52 32,29;19,52 13,68 5,70",
+z:"8,29 31,29 8,60 31,60",
+"0":"20,2 31,9 34,24 34,38 30,54 20,60 9,54 6,38 6,24 9,9 20,2",
+"1":"12,14 24,3 24,60;12,60 34,60",
+"2":"8,15 15,4 27,4 33,14 30,27 8,60 34,60",
+"3":"9,10 20,3 30,9 29,22 20,29 29,33 31,47 24,58 11,58 7,50",
+"4":"26,60 26,2 6,42 36,42",
+"5":"33,3 11,3 9,27 22,24 32,32 32,48 24,59 10,57 6,49",
+"6":"31,10 19,3 9,16 7,40 12,55 22,60 32,52 32,39 24,31 12,34 7,42",
+"7":"6,3 35,3 18,60",
+"8":"20,30 11,24 10,12 16,3 25,3 31,11 29,23 20,30 11,37 10,50 16,59 25,59 31,50 29,37 20,30",
+"9":"9,52 21,59 31,46 33,22 28,7 18,2 8,10 8,23 16,31 28,28 33,20"
+};
+function glyphSvg(ch,x,y,scale,style,startDot){
+ var def=GLYPH[ch];if(!def)return "";
+ var strokes=def.split(";").map(function(st){
+  var pts=st.trim().split(/\s+/).map(function(p){var q=p.split(",");return (+q[0])+","+(+q[1])}).join(" ");
+  return '<polyline points="'+pts+'" fill="none"/>';
+ }).join("");
+ var dot="";
+ if(startDot){
+  var first=def.split(";")[0].trim().split(/\s+/)[0].split(",");
+  dot='<circle cx="'+first[0]+'" cy="'+first[1]+'" r="'+(3.2/scale)+'" fill="#000" stroke="none"/>';
+ }
+ return '<g transform="translate('+x+' '+y+') scale('+scale+')" stroke="'+style.color+'" stroke-width="'+(style.w/scale)+'" stroke-linecap="round" stroke-linejoin="round" '+(style.dash?'stroke-dasharray="'+(style.dash/scale)+' '+(style.dash*0.75/scale)+'"':"")+'>'+strokes+dot+'</g>';
+}
+var SOLID={color:"#000",w:1.5};
+var DASH={color:"#999",w:1.5,dash:3.4};
+function guideLines(yTop,yMid,yBase){
+ var s="";
+ if(yTop!=null)s+='<line x1="8" y1="'+yTop+'" x2="172" y2="'+yTop+'" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>';
+ if(yMid!=null)s+='<line x1="8" y1="'+yMid+'" x2="172" y2="'+yMid+'" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>';
+ s+='<line x1="8" y1="'+yBase+'" x2="172" y2="'+yBase+'" stroke="#888" stroke-width="0.7"/>';
+ return s;
+}
+function tracingRows(items,rowH,scale,opts){
+ /* items: array of strings (single char or word). Model, dashed copies, blank space. */
+ var s="",charW=40*scale+4;
+ items.forEach(function(item,i){
+  var yBase=14+i*rowH+rowH-8;
+  var yTop=yBase-60*scale,yMid=yBase-32*scale;
+  s+=guideLines(opts.top?yTop:null,opts.mid?yMid:null,yBase);
+  var x=12;
+  function drawWord(style,dot){
+   var out="";
+   for(var k=0;k<item.length;k++){out+=glyphSvg(item[k],x+k*charW,yTop,scale,style,dot&&k===0); }
+   return out;
+  }
+  s+=drawWord(SOLID,false);
+  x+=item.length*charW+10;
+  for(var c=0;c<opts.copies;c++){
+   if(x+item.length*charW>168)break;
+   s+=drawWord(DASH,opts.dots);
+   x+=item.length*charW+10;
+  }
+ });
+ return svgWrap(s);
+}
+var TRACE_WORDS=["cat","dog","sun","egg","dino","fish","bird","tree","star","moon","frog","bear","lion","duck","cake","ball","book","rain","snow","fern"];
+var CURSIVE_WORDS=["dinosaur","fossil","volcano","happy","friend","garden","rainbow","adventure","brave","curious","hatchling","explorer","wonderful","gigantic","prehistoric"];
+var CURSIVE_SENTENCES=["The little dino hatched today.","We found a fossil in the garden.","A brave explorer crossed the river.","The volcano rumbled far away.","Happiness grows when we share.","Curious minds ask big questions.","The fern leaves danced in the rain.","Our class made a giant footprint."];
+function genTracing(req,rng){
+ if(req.subtype==="lines"){
+  var rows=[];
+  var defs=[
+   {label:"Straight",path:"M14 0 L166 0"},
+   {label:"Zigzag",path:"M14 8 L34 -10 L54 8 L74 -10 L94 8 L114 -10 L134 8 L154 -10 L166 0"},
+   {label:"Wavy",path:"M14 0 Q32 -16 50 0 Q68 16 86 0 Q104 -16 122 0 Q140 16 166 0"},
+   {label:"Bumpy",path:"M14 8 Q26 -14 38 8 Q50 -14 62 8 Q74 -14 86 8 Q98 -14 110 8 Q122 -14 134 8 Q146 -14 158 8"}
+  ];
+  defs.forEach(function(d,i){
+   var y=38+i*42;
+   rows.push('<circle cx="14" cy="'+y+'" r="3.4" fill="#000"/>'
+    +'<path d="'+d.path+'" transform="translate(0 '+y+')" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="4 3.4" stroke-linecap="round"/>'
+    +'<path d="M158 '+(y-6)+' L168 '+y+' L158 '+(y+6)+'" fill="none" stroke="#000" stroke-width="1.4"/>'
+    +'<text x="14" y="'+(y-18)+'" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#333">'+d.label+'</text>');
+  });
+  var sy=222,shapes="";
+  for(var i=0;i<5;i++){
+   var x=26+i*32;
+   if(i%3===0)shapes+='<circle cx="'+x+'" cy="'+sy+'" r="13" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="4 3.4"/><circle cx="'+x+'" cy="'+(sy-13)+'" r="3" fill="#000"/>';
+   else if(i%3===1)shapes+='<rect x="'+(x-12)+'" y="'+(sy-12)+'" width="24" height="24" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="4 3.4"/><circle cx="'+(x-12)+'" cy="'+(sy-12)+'" r="3" fill="#000"/>';
+   else shapes+='<path d="M'+x+' '+(sy-14)+' L'+(x+13)+' '+(sy+11)+' L'+(x-13)+' '+(sy+11)+'Z" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="4 3.4"/><circle cx="'+x+'" cy="'+(sy-14)+'" r="3" fill="#000"/>';
+  }
+  rows.push('<text x="14" y="196" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#333">Shapes</text>'+shapes);
+  return{title:"Trace the Lines & Shapes",instruction:"Start at the big dot ● and follow the dashed line.",svg:svgWrap(rows.join(""))};
+ }
+ if(req.subtype==="capitals"){
+  var letters=rng.shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")).slice(0,5);
+  return{title:"Trace the Capital Letters",instruction:"Start at the dot. Trace each letter, then write it yourself in the empty space!",svg:tracingRows(letters,47,0.62,{copies:2,dots:true,top:false,mid:false})};
+ }
+ if(req.subtype==="numbers"){
+  var nums=rng.shuffle("0123456789".split("")).slice(0,5);
+  return{title:"Trace the Numbers",instruction:"Start at the dot. Trace each number, then write it yourself!",svg:tracingRows(nums,47,0.62,{copies:2,dots:true,top:false,mid:false})};
+ }
+ if(req.subtype==="lowercase"){
+  var low=rng.shuffle("abcdefghijklmnopqrstuvwxyz".split("")).slice(0,7);
+  return{title:"Trace the Lowercase Letters",instruction:"Trace each letter carefully, then write it on your own.",svg:tracingRows(low,34,0.42,{copies:3,dots:false,top:true,mid:true})};
+ }
+ if(req.subtype==="words"){
+  var words=rng.shuffle(TRACE_WORDS).slice(0,7);
+  return{title:"Trace the Words",instruction:"Trace each word, then write it yourself in the empty space.",svg:tracingRows(words,34,0.42,{copies:1,dots:false,top:true,mid:true})};
+ }
+ /* cursive */
+ var isSent=req.subtype==="cursive-sentences";
+ var items=isSent?rng.shuffle(CURSIVE_SENTENCES).slice(0,6):rng.shuffle(CURSIVE_WORDS).slice(0,10);
+ var rowH=isSent?40:24,fs=isSent?10.5:13.5,s="";
+ items.forEach(function(item,i){
+  var font='font-family="Playwrite US Trad",cursive" font-size="'+fs+'"';
+  if(!isSent){
+   var yBase=16+i*rowH+rowH-9;
+   s+=guideLines(null,yBase-fs*0.62,yBase);
+   s+='<text x="12" y="'+yBase+'" '+font+' fill="#000">'+esc(item)+'</text>';
+   var w=item.length*fs*0.52;
+   if(24+w*2<172)s+='<text x="'+(22+w)+'" y="'+yBase+'" '+font+' fill="#b0b0b0">'+esc(item)+'</text>';
+  }else{
+   var top=10+i*rowH,b1=top+15,b2=top+35;
+   s+=guideLines(null,b1-fs*0.62,b1);
+   s+='<text x="12" y="'+b1+'" '+font+' fill="#000">'+esc(item)+'</text>';
+   s+=guideLines(null,b2-fs*0.62,b2);
+   s+='<text x="12" y="'+b2+'" '+font+' fill="#b0b0b0">'+esc(item)+'</text>';
+  }
+ });
+ return{
+  title:isSent?"Cursive Sentences":"Cursive Words",
+  instruction:"Trace over the light grey writing, then copy it in your best handwriting.",
+  svg:svgWrap(s)
+ };
+}
+/* ---------- registry & UI ---------- */
+var SUBTYPES={
+ coloring:{
+  "3-5":[{id:"big",label:"🖼 Big Picture",theme:true}],
+  "6-8":[{id:"scene",label:"🌈 Picture Scene",theme:true}],
+  "9-12":[{id:"mandala",label:"✿ Mandala",theme:true}]
+ },
+ puzzle:{
+  "3-5":[{id:"maze",label:"🦕 Maze (easy)"},{id:"shadow",label:"👥 Shadow Matching",theme:true}],
+  "6-8":[{id:"maze",label:"🦕 Maze"},{id:"wordsearch",label:"🔤 Word Search",theme:true},{id:"sudoku4",label:"🔢 Sudoku 4×4"}],
+  "9-12":[{id:"maze",label:"🦖 Maze (hard)"},{id:"wordsearch",label:"🔤 Word Search (hard)",theme:true},{id:"sudoku6",label:"🔢 Sudoku 6×6"},{id:"sudoku9",label:"🔢 Sudoku 9×9"}]
+ },
+ tracing:{
+  "3-5":[{id:"lines",label:"〰 Lines & Shapes"},{id:"capitals",label:"ABC Capital Letters"},{id:"numbers",label:"123 Numbers"}],
+  "6-8":[{id:"lowercase",label:"abc Lowercase Letters"},{id:"words",label:"✏️ Short Words"}],
+  "9-12":[{id:"cursive-words",label:"🖋 Cursive Words"},{id:"cursive-sentences",label:"🖋 Cursive Sentences"}]
+ }
+};
+var AGE_LABEL={"3-5":"Ages 3–5 · Hatchling","6-8":"Ages 6–8 · Jr. Dino","9-12":"Ages 9–12 · T-Rex Pro"};
+var state={activity:"coloring",age:"3-5",subtype:"big",theme:"animals",paper:"A4",answerKey:false,seed:101};
+try{
+ var q=new URLSearchParams(location.search);
+ if(q.get("activity")&&SUBTYPES[q.get("activity")])state.activity=q.get("activity");
+ if(q.get("age")&&AGE_LABEL[q.get("age")])state.age=q.get("age");
+ if(q.get("subtype"))state.subtype=q.get("subtype");
+ if(q.get("theme")&&THEME_SHAPES[q.get("theme")])state.theme=q.get("theme");
+ if(q.get("paper")==="Letter")state.paper="Letter";
+ if(q.get("seed")&&/^\d+$/.test(q.get("seed")))state.seed=+q.get("seed");
+ if(q.get("key")==="1")state.answerKey=true;
+}catch(e){}
+
+function validSubtypes(){return SUBTYPES[state.activity][state.age]}
+function currentSubtype(){
+ var list=validSubtypes();
+ for(var i=0;i<list.length;i++)if(list[i].id===state.subtype)return list[i];
+ return list[0];
+}
+function generate(){
+ var sub=currentSubtype();state.subtype=sub.id;
+ var seedKey=[state.activity,state.age,state.subtype,state.theme,state.seed].join("|");
+ var req={activity:state.activity,age:state.age,subtype:state.subtype,theme:state.theme,seed:state.seed,seedKey:seedKey};
+ var rng=makeRng(seedKey);
+ if(state.activity==="coloring")return genColoring(req,rng);
+ if(state.activity==="tracing")return genTracing(req,rng);
+ if(state.subtype==="maze")return genMaze(req,rng);
+ if(state.subtype==="shadow")return genShadow(req,rng);
+ if(state.subtype==="wordsearch")return genWordSearch(req,rng);
+ return genSudoku(req,rng);
+}
+function sheetHtml(page,isKey){
+ return '<article class="sheet'+(isKey?" answer":"")+'">'
+  +(isKey?'<span class="keytag">ANSWER KEY — for grown-ups</span>'
+         :'<div class="namedate"><span>Name:</span><span>Date:</span></div>')
+  +'<h3>'+esc(page.title)+'</h3>'
+  +'<p class="instr">'+esc(isKey?"Check the answers below.":page.instruction)+'</p>'
+  +(isKey?page.answerSvg:page.svg)
+  +'<div class="foot"><span>PlayPrint · '+esc(AGE_LABEL[state.age])+'</span><span>Page #'+state.seed+'</span></div>'
+  +'</article>';
+}
+function render(){
+ /* sync subtype select */
+ var list=validSubtypes(),sel=document.getElementById("subtypeSel");
+ var sub=currentSubtype();state.subtype=sub.id;
+ sel.innerHTML=list.map(function(s){
+  return '<option value="'+s.id+'"'+(s.id===state.subtype?" selected":"")+'>'+s.label+'</option>';
+ }).join("");
+ document.getElementById("themeWrap").style.display=sub.theme?"":"none";
+ document.getElementById("themeSel").value=state.theme;
+ /* radiogroups */
+ [["activityGroup",state.activity],["ageGroup",state.age],["paperGroup",state.paper]].forEach(function(pair){
+  var btns=document.getElementById(pair[0]).querySelectorAll("button");
+  btns.forEach(function(b){b.setAttribute("aria-checked",b.dataset.v===pair[1]?"true":"false")});
+ });
+ /* answer key switch: puzzles only */
+ var isPuzzle=state.activity==="puzzle";
+ var sw=document.getElementById("keySwitch");
+ sw.disabled=!isPuzzle;
+ sw.setAttribute("aria-checked",isPuzzle&&state.answerKey?"true":"false");
+ document.getElementById("keyHint").textContent=isPuzzle
+  ?"Prints the solution on page 2.":"Puzzles only — pick Puzzle to use this.";
+ /* paper */
+ document.getElementById("pageRule").textContent="@page{size:"+(state.paper==="A4"?"A4":"letter")+";margin:12mm}";
+ document.getElementById("paperBadge").textContent=state.paper+" · B&W Vector";
+ /* generate */
+ var page=generate();window.__lastPage=page;
+ var html=sheetHtml(page,false);
+ if(isPuzzle&&state.answerKey&&page.answerSvg)html+=sheetHtml(page,true);
+ document.getElementById("sheets").innerHTML=html;
+ var actLabel={coloring:"Coloring",puzzle:"Puzzle",tracing:"Tracing"}[state.activity];
+ document.getElementById("previewTitle").textContent="Preview: "+actLabel+" · Ages "+state.age.replace("-", "–");
+ document.getElementById("seedBadge").textContent="Page #"+state.seed;
+ document.getElementById("previewSub").textContent=sub.label.replace(/^\S+\s/,"")+" · "+AGE_LABEL[state.age].split("· ")[1]
+   +(isPuzzle&&state.answerKey?" · + answer key":"");
+ try{
+  var params=new URLSearchParams({activity:state.activity,age:state.age,subtype:state.subtype,theme:state.theme,paper:state.paper,seed:String(state.seed),key:state.answerKey?"1":"0"});
+  history.replaceState(null,"","?"+params.toString());
+ }catch(e){}
+}
+function wireGroup(id,fn){
+ document.getElementById(id).addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-v]");if(!b)return;
+  fn(b.dataset.v);render();
+ });
+}
+wireGroup("activityGroup",function(v){state.activity=v});
+wireGroup("ageGroup",function(v){state.age=v});
+wireGroup("paperGroup",function(v){state.paper=v});
+document.getElementById("subtypeSel").addEventListener("change",function(ev){state.subtype=ev.target.value;render()});
+document.getElementById("themeSel").addEventListener("change",function(ev){state.theme=ev.target.value;render()});
+document.getElementById("keySwitch").addEventListener("click",function(){
+ if(state.activity!=="puzzle")return;
+ state.answerKey=!state.answerKey;render();
+});
+document.getElementById("newBtn").addEventListener("click",function(){
+ var next;
+ do{next=100+Math.floor(Math.random()*99900)}while(next===state.seed);
+ state.seed=next;render();
+});
+document.getElementById("printBtn").addEventListener("click",function(){
+ var page=window.__lastPage||generate();
+ var isPuzzle=state.activity==="puzzle";
+ var sheets=sheetHtml(page,false);
+ if(isPuzzle&&state.answerKey&&page.answerSvg)sheets+=sheetHtml(page,true);
+ var size=state.paper==="A4"?"A4":"letter";
+ var doc="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+  +"<title>"+esc(page.title)+" — PlayPrint Page #"+state.seed+"</title>"
+  +"<link href=\"https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@500;700&family=Playwrite+US+Trad:wght@300;400&display=swap\" rel=\"stylesheet\">"
+  +"<style>@page{size:"+size+";margin:12mm}body{margin:0;font-family:Lato,system-ui,sans-serif;color:#000}"
+  +".sheet{max-width:680px;margin:0 auto;padding:18px 10px}.sheet.answer{break-before:page}"
+  +".sheet .namedate{display:flex;gap:26px;font-family:Nunito,sans-serif;font-weight:700;font-size:14px}"
+  +".sheet .namedate span{border-bottom:1.5px solid #000;flex:1;padding-bottom:3px}.sheet .namedate span:last-child{flex:.55}"
+  +".sheet h3{margin:16px 0 2px;text-align:center;font-family:Nunito,sans-serif;font-size:25px;font-weight:900}"
+  +".sheet .instr{margin:0 0 8px;text-align:center;font-size:14.5px}.sheet svg{width:100%;height:auto;display:block}"
+  +".sheet .foot{display:flex;justify-content:space-between;font-family:'Spline Sans Mono',monospace;font-size:10.5px;color:#555;border-top:1px solid #ddd;padding-top:7px;margin-top:6px}"
+  +"svg .sil *{fill:#000!important;stroke:#000!important}"
+  +".keytag{display:inline-block;background:#000;color:#fff;font-family:Nunito,sans-serif;font-weight:800;font-size:12px;border-radius:999px;padding:3px 12px;margin-bottom:8px}"
+  +"@media print{.sheet{max-width:none;padding:0}.sheet svg{max-height:228mm}}</style></head><body>"
+  +sheets+"</body></html>";
+ var blob=new Blob([doc],{type:"text/html"});
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement("a");
+ a.href=url;
+ a.download="playprint-"+state.activity+"-"+state.subtype+"-page"+state.seed+".html";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},4000);
+});
+render();
+</script>
+</body>
+</html>
